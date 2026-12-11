@@ -136,25 +136,67 @@
     <option value="cirugia">Cirugía menor</option>
   </select>
 
-  <label for="fecha-cita">Fecha preferida *</label>
+  <label for="fecha-cita">Fecha deseada *</label>
   <input id="fecha-cita" name="fecha_cita" type="date"
     min="2026-08-01" required>
 
-  <label for="hora-cita">Hora preferida *</label>
+  <label for="hora-cita">Hora deseada *</label>
   <input id="hora-cita" name="hora_cita" type="time"
-    min="08:00" max="17:00" step="1800" required>
+    min="08:00" max="17:00" step="1800"
+    aria-describedby="ayuda-hora-cita" required>
+    <p id="ayuda-hora-cita">Horario de atención: 08:00 - 17:00</p>
 
-  <label for="urgencia">Nivel de urgencia percibida (1 a 5)</label>
+    <fieldset>
+    <legend>Modalidad</legend>
+    <label>
+      <input type="radio" name="modalidad" value="clinica" checked>
+      En la clínica
+    </label>
+    <label>
+      <input type="radio" name="modalidad" value="domicilio">
+      A domicilio
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Servicios que necesita</legend>
+    <input id="serv-consulta" name="servicios" type="checkbox"
+    value="consulta" checked>
+    <label for="serv-consulta">Consulta general</label>
+    <input id="serv-vacuna" name="servicios" type="checkbox" value="vacuna"> 
+    <label for="serv-vacuna">Vacunacion</label> 
+    <input id="serv-desparasitacion" name="servicios" type="checkbox" value="desparasitacion">
+    <label for="serv-desparasitacion">Desparasitacion</label>
+    <input id="serv-unas" name="servicios" type="checkbox" value="unas">
+    <label for="serv-unas">Corte de uñas</label>
+  </fieldset>
+
+
+  <label for="urgencia">Nivel de urgencia percibida (1 a 3)</label>
   <input id="urgencia" name="urgencia" type="range"
-    min="1" max="5" step="1" value="2">
-  <output id="valor-urgencia" for="urgencia">2</output>
+    min="1" max="3" step="1" value="2"
+    aria-describedby="salida-urgencia">
+  <output id="valor-urgencia" for="urgencia">2 de 3 - Conviene Pronto</output>
 
-  <label for="motivo">Motivo de consulta y síntomas *</label>
+  <label for="medio">medio de contacto preferido*</label>
+  <select id="medio" name="medio" required>
+    <option value="telefono" selected>Llamada telefonica</option>
+    <option value="correo">Correo electrónico</option>
+    <option value="whatsapp">WhatsApp</option>
+  </select>
+
+  <label for="motivo">Motivo de la consulta*</label>
   <textarea id="motivo" name="motivo"
-    rows="4" cols="45"
+    rows="4" minlength="10" maxlength="500" 
     minlength="10" maxlength="500"
     placeholder="Describe los síntomas, vacunas pendientes o el motivo de la visita..."
     required></textarea>
+
+  <label for="sede">Sede que atiende*</label>
+  <input id="sede" name="sede" type="text"
+      value="ConSentidos - Santiago de Veraguas" readonly>
+
+  <input name="origen" type="hidden" value="formulario-web-2026">
 
   <label for="carnet">Carnet de vacunación o examen previo (opcional)</label>
   <input id="carnet" name="carnet" type="file"
@@ -166,12 +208,11 @@
   </label>
 </fieldset>
 
-  <!-- Aquí irán los tres bloques (<fieldset>) y los botones -->
-
+<p>
+  <button type="submit">Solicitar Cita</button>
+  <button type="reset">Borrar Formulario</button>
+</p>
 </form>
-
-  <!-- Aquí irán después las otras secciones y tablas -->
-
 
 </body>
 </html>

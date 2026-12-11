@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Formulario de solicitud de cita de la Clínica Veterinaria ConSentidos: datos del propietario, de la mascota y de la cita.">
+  <meta name="author" content="Héctor Alvarado">
+  <title>Solicitar cita| Clínica Veterinaria ConSentidos</title>
+  <link rel="icon" href="assets/img/logo-consentidos.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/consentidos.css">
+  <script src="assets/js/cita.js" defer></script>
+</head>
+<body>
+  <a href="#contenido">Saltar al contenido</a>
+
+  <header id="inicio">
+    <img src="assets/img/logo-consentidos.svg" alt="" width="64" height="64">
+    <hgroup>
+      <h1>Solicitar una cita</h1>
+      <p>Clinica Veterinaria ConSentidos</p>
+    </hgroup>
+    <p>
+      Héctor Alvarado<br>
+      4GS122-01
+    </p>
+  </header>
+
+  <nav aria-label="Navegación del sitio">
+    <h2>El sitio</h2>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="componentes.html">Guia de Componentes</a></li>
+      <li><a href="tarifas.html">Tarifas</a></li>
+      <li><a href="cita.html">Solicitar cita</a></li>
+      <li><a href="paginas/test.html">Pagina de Prueba</a></li>
+   
+    </ul>
+  </nav>
+     
+  <main>
+
+  <hgroup>
+    <h1>Solicitar una cita</h1>
+    <p>Clínica Veterinaria ConSentidos</p>
+  </hgroup>
+  <form action="/api/citas" method="post"
+  enctype="multipart/form-data"
+  name="solicitud-cita" autocomplete="on">
+  <fieldset>
+  <legend>Datos del propietario</legend>
+
+  <label for="nombre-propietario">Nombre completo *</label>
+  <input id="nombre-propietario" name="nombre_propietario" type="text"
+    autocomplete="name" minlength="5" maxlength="60"
+    placeholder="Ana Lucía Moreno Díaz" required>
+
+  <label for="cedula">Cédula *</label>
+  <input id="cedula" name="cedula" type="text"
+    pattern="[0-9]{1,2}-[0-9]{3,4}-[0-9]{1,6}"
+    title="Formato: 8-123-456"
+    inputmode="numeric"
+    aria-describedby="ayuda-cedula" required>
+  <p id="ayuda-cedula">Escríbala con guiones, por ejemplo 8-123-456.</p>
+
+  <label for="correo">Correo electrónico *</label>
+  <input id="correo" name="correo" type="email"
+    autocomplete="email"
+    placeholder="nombre@ejemplo.com" required>
+
+  <label for="telefono">Teléfono *</label>
+  <input id="telefono" name="telefono" type="tel"
+    autocomplete="tel"
+    pattern="[0-9]{4}-[0-9]{4}"
+    title="Formato: 6000-0000"
+    inputmode="tel" required>
+
+  <label for="sitio">Sitio web o red social (opcional)</label>
+  <input id="sitio" name="sitio" type="url" placeholder="https://">
+</fieldset>
+
+
+<fieldset>
+  <legend>Datos de la mascota</legend>
+
+  <label for="nombre-mascota">Nombre de la mascota *</label>
+  <input id="nombre-mascota" name="nombre_mascota" type="text"
+    maxlength="40" required>
+
+  <label for="especie">Especie *</label>
+  <select id="especie" name="especie" required>
+    <option value="">Elige una opción</option>
+    <option value="perro">Perro</option>
+    <option value="gato">Gato</option>
+    <option value="conejo">Conejo</option>
+    <option value="ave">Ave</option>
+    <option value="otro">Otra especie</option>
+  </select>
+  <label for="raza">Raza</label>
+<input id="raza" name="raza" type="text" list="razas"
+  aria-describedby="ayuda-raza">
+<p id="ayuda-raza">Puede elegir una de la lista o escribir otra.</p>
+
+<datalist id="razas">
+  <option value="Criollo">
+  <option value="Labrador">
+  <option value="Pastor alemán">
+  <option value="Siamés">
+</datalist>
+
+  <label for="fecha-nacimiento">Fecha de nacimiento aproximada</label>
+  <input id="fecha-nacimiento" name="fecha_nacimiento" type="date"
+   min="2005-01-01" max="2026-12-31">
+
+  <label for="peso">Peso aproximado (kg) *</label>
+  <input id="peso" name="peso_kg" type="number"
+    min="0.1" max="120" step="0.1"
+    inputmode="decimal" required>
+
+  <label for="color-collar">Color de collar o preferencia visual</label>
+  <input id="color-collar" name="color_collar" type="color" value="#1e56a0">
+</fieldset>
+
+
+<fieldset>
+  <legend>Datos de la cita</legend>
+
+  <label for="servicio">Servicio solicitado *</label>
+  <select id="servicio" name="servicio" required>
+    <option value="">Elige un servicio</option>
+    <option value="consulta">Consulta general</option>
+    <option value="vacunacion">Vacunación</option>
+    <option value="desparasitacion">Desparasitación</option>
+    <option value="profilaxis">Profilaxis dental</option>
+    <option value="cirugia">Cirugía menor</option>
+  </select>
+
+  <label for="fecha-cita">Fecha preferida *</label>
+  <input id="fecha-cita" name="fecha_cita" type="date"
+    min="2026-08-01" required>
+
+  <label for="hora-cita">Hora preferida *</label>
+  <input id="hora-cita" name="hora_cita" type="time"
+    min="08:00" max="17:00" step="1800" required>
+
+  <label for="urgencia">Nivel de urgencia percibida (1 a 5)</label>
+  <input id="urgencia" name="urgencia" type="range"
+    min="1" max="5" step="1" value="2">
+  <output id="valor-urgencia" for="urgencia">2</output>
+
+  <label for="motivo">Motivo de consulta y síntomas *</label>
+  <textarea id="motivo" name="motivo"
+    rows="4" cols="45"
+    minlength="10" maxlength="500"
+    placeholder="Describe los síntomas, vacunas pendientes o el motivo de la visita..."
+    required></textarea>
+
+  <label for="carnet">Carnet de vacunación o examen previo (opcional)</label>
+  <input id="carnet" name="carnet" type="file"
+    accept=".pdf,.jpg,.jpeg,.png">
+
+  <input id="acepta-privacidad" name="acepta_privacidad" type="checkbox" required>
+  <label for="acepta-privacidad">
+    Confirmo que los datos son correctos y acepto el tratamiento de información para la cita *
+  </label>
+</fieldset>
+
+  <!-- Aquí irán los tres bloques (<fieldset>) y los botones -->
+
+</form>
+
+  <!-- Aquí irán después las otras secciones y tablas -->
+
+
+</body>
+</html>
+
+

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<!-- =====================================================================
+     Informe de revisión de ConSentidos
+     Práctica 5 · Secciones 2.10 y 2.11 de la Unidad 2.
+     Archivo base: completa las partes marcadas con comentarios y pon la
+     fecha real de tu revisión en los dos elementos time.
+     ===================================================================== -->
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+content="default-src 'self';
+script-src 'self';
+style-src 'self' https://fonts.googleapis.com;
+font-src 'self' https://fonts.gstatic.com;
+img-src 'self';
+media-src 'self';
+object-src 'self';
+frame-src 'self' https://www.openstreetmap.org;
+base-uri 'self';
+form-action 'self'">
+  <!-- Paso 4: aquí va la misma política de seguridad que en las demás páginas -->
+  <meta name="description"
+        content="Informe de revisión de seguridad y calidad del sitio de la Clínica Veterinaria ConSentidos.">
+  <meta name="author" content="Hector Alvarado">
+  <title>Informe de revisión | Clínica Veterinaria ConSentidos</title>
+  <link rel="icon" href="assets/img/logo-consentidos.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/consentidos.css">
+<!-- Tema visual (Módulo III, Práctica 1): va DESPUÉS de la hoja del sitio -->
+<link rel="stylesheet" href="assets/css/tema.css">
+</head>
+
+<body>
+  <a href="#contenido">Saltar al contenido</a>
+
+  <header id="inicio">
+    <img src="assets/img/logo-consentidos.svg" alt="" width="64" height="64">
+
+    <hgroup>
+      <h1>Informe de revisión</h1>
+      <p>Seguridad y calidad del sitio</p>
+    </hgroup>
+
+    <!-- Tus datos: siempre arriba, nunca en el pie -->
+    <p>
+      Héctor Alvarado<br>
+      4GS122-01
+    </p>
+  </header>
+
+  <nav aria-label="Navegación del sitio">
+    <h2>El sitio</h2>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="componentes.html">Guía de componentes</a></li>
+      <li><a href="tarifas.html">Tarifas</a></li>
+      <li><a href="cita.html">Solicitar cita</a></li>
+      <li><a href="paginas/test.html">Página de prueba</a></li>
+    </ul>
+  </nav>
+
+  <main id="contenido">
+
+    <p>
+      Revisión del sitio completo, hecha el
+      <time datetime="2026-12-16">16 de diciembre de 2026</time>. Se
+      comprobaron las seis páginas publicadas y este informe.
+    </p>
+
+    <!-- =================================================================
+         1. LA POLÍTICA DE SEGURIDAD DE CONTENIDOS
+         ================================================================= -->
+    <section id="csp">
+      <h2>Política de seguridad de contenidos</h2>
+
+      <p>
+        <!-- Explica en dos o tres líneas cómo construiste tu política -->
+     Construí la política partiendo de una restricción base por defecto (<code>default-src 'self'</code>) para permitir únicamente recursos del propio sitio.
+      Luego revisé cada página en las herramientas de desarrollador y añadí permisos específicos solo para los recursos externos necesarios del proyecto, bloqueando complementos 
+     incrustados y restringiendo el origen de formularios y URL base.
+      </p>
+
+      <div tabindex="0" role="region" aria-labelledby="cap-csp">
+        <table>
+          <caption id="cap-csp">Directivas de la política y por qué están</caption>
+          <thead>
+            <tr>
+              <th scope="col">Directiva</th>
+              <th scope="col">Valor</th>
+              <th scope="col">Por qué</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>default-src</code></th>
+              <td><code>'self'</code></td>
+              <td>Regla por defecto: solo recursos del propio sitio.</td>
+            </tr>
+            <!-- Una fila por cada directiva que añadas a tu política -->
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        <!-- Explica por qué frame-ancestors no está activa en tu sitio -->
+        La directiva <code>frame-ancestors</code> sirve para indicar qué sitios tienen permiso para incrustar nuestras páginas dentro de un marco, pero cuando la política se define mediante una etiqueta <code>&lt;meta http-equiv="Content-Security-Policy"&gt;</code> los navegadores la ignoran y muestran una advertencia en consola, ya que esta directiva solo aplica cuando se envía como cabecera HTTP desde el servidor.
+      </p>
+    </section>
+
+    <!-- =================================================================
+         2. LA LISTA DE VERIFICACIÓN DE LA SECCIÓN 2.11.4
+         ================================================================= -->
+    <section id="verificacion">
+      <h2>Lista de verificación</h2>
+
+      <div tabindex="0" role="region" aria-labelledby="cap-verificacion">
+        <table>
+          <caption id="cap-verificacion">Comprobaciones en las siete páginas</caption>
+          <thead>
+            <tr>
+              <th scope="col">Comprobación</th>
+              <th scope="col">Resultado</th>
+              <th scope="col">Observación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Validan sin errores en validator.w3.org</th>
+              <td>Cumple.</td>
+              <td>Las 7 páginas publicadas en GitHub Pages pasaron la validación sin errores ni advertencias,
+                de <code>test.html, componentes.html, index.html, revision.html, servicios.html, tarifas.html</code>.</td>
+            </tr>
+            <tr>
+              <th scope="row">Un solo <code>h1</code> y jerarquía sin saltos</th>
+              <td>Cumple.</td>
+              <td>
+                Cada vista mantiene un único encabezado principal <code>h1</code> y los niveles siguientes <code>(h2, h3)</code> respetan el orden jerárquico.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><code>alt</code> en las imágenes y <code>title</code> en los <code>iframe</code></th>
+              <td>Cumple.</td>
+              <td>Las imágenes tienen alt descriptivo y los <code>iframe</code> incluyen title junto con sus atributos de seguridad.</td>
+            </tr>
+            <tr>
+              <th scope="row">Cada control con <code>label</code> y <code>name</code></th>
+              <td>Cumple.</td>
+              <td>Los campos y controles de formulario cuentan con su label correspondiente y atributo name.</td>
+            </tr>
+            <tr>
+              <th scope="row">Tablas con <code>caption</code> y <code>scope</code></th>
+              <td>Cumple.</td>
+              <td>Las tablas incluyen <code>caption</code> descriptivo y <code>scope</code> en sus encabezados <code>th</code>(th).</td>
+            </tr>
+            <tr>
+              <th scope="row">Enlaces a otra pestaña con <code>rel="noopener noreferrer"</code></th>
+              <td>Cumple.</td>
+              <td>Los enlaces a otra pestaña incluyen el atributo <code>rel="noopener noreferrer"</code> para prevenir posibles vulnerabilidades de seguridad.</td>
+            </tr>
+            <tr>
+              <th scope="row">Recorrido completo con el teclado y foco visible</th>
+              <td>Cumple.</td>
+              <td>Al usar Tab y Shift + Tab en las 7 páginas el foco se ve claramente y se puede avanzar por los elementos.</td>
+            </tr>
+            <tr>
+              <th scope="row">Nombres en minúsculas y rutas que funcionan publicadas</th>
+              <td>Cumple.</td>
+              <td>Todos los archivos y carpetas están en minúsculas y cargan bien en la URL publicada de GitHub Pages.</td>
+            </tr>
+            <tr>
+              <th scope="row">Consola sin errores de la política</th>
+              <td>Cumple.</td>
+              <td>En la consola del navegador no aparecen bloqueos ni errores de la política CSP en las vistas revisadas.</td>
+            </tr>
+            <tr>
+              <th scope="row">Accesibilidad en Lighthouse</th>
+              <td>Cumple.</td>
+              <td>Las 7 páginas obtuvieron puntuaciones de accesibilidad de 90 o más en Lighthouse.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         3. LA DEMOSTRACIÓN DEL REQUIRED
+         ================================================================= -->
+    <section id="validacion-cliente">
+      <h2>La validación del navegador no protege</h2>
+
+      <p>
+        <!-- Describe lo que hiciste en el paso 2 y qué concluyes -->
+      La validación del navegador (como atributos HTML o comprobaciones del lado del cliente) mejora la usabilidad, pero no garantiza por sí sola la seguridad de la aplicación porque puede omitirse o manipularse si no existen controles adecuados en el origen y políticas como CSP. En la demostración comprobé que las restricciones de seguridad y las pruebas en las vistas ayudan a detectar qué se permite o bloquea realmente, y que el cierre del ciclo requiere verificar tanto el comportamiento en el navegador como la publicación final.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <address>
+      <strong>Clínica Veterinaria ConSentidos</strong><br>
+      Avenida Central, Santiago de Veraguas, Panamá<br>
+      <a href="tel:+50799800000">+507 998-0000</a> |
+      <a href="mailto:citas@consentidos.example">citas@consentidos.example</a>
+    </address>
+
+    <p>
+      Última actualización:
+      <time datetime="2026-12-29">16 de diciembre de 2026</time>.
+    </p>
+
+    <p><a href="#inicio">Volver arriba</a></p>
+
+    <p>
+      <small>
+        &copy; 2026 Clínica Veterinaria ConSentidos. Proyecto académico del
+        curso Desarrollo de Software V, Universidad Tecnológica de Panamá,
+        Centro Regional de Veraguas. Los datos de contacto son ficticios.
+      </small>
+    </p>
+  </footer>
+</body>
+
+</html>
